@@ -1,0 +1,12 @@
+{
+  "source": "recorded",
+  "holdout_signer": null,
+  "n_train": 64,
+  "n_val": 14,
+  "n_test": 14,
+  "test_accuracy": 1.0,
+  "test_top3_accuracy": 1.0,
+  "temperature": 0.0838097333908081,
+  "ece_before_calibration": 0.11438906192779541,
+  "ece_after_calibration": 0.0
+}

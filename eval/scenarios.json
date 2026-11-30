@@ -1,0 +1,104 @@
+[
+  {
+    "id": "S1", "kind": "scenario", "title": "Finding the library, then short follow-ups",
+    "why": "Clear signing. Tests whether ASL-order glosses become the right question and whether lone follow-up signs take their topic from the conversation.",
+    "good": "Turn 2 gives the library's location. Turn 3 (WHEN) and turn 4 (WHO) are read as questions about the library. Turn 5 gets a short 'you're welcome'.",
+    "turns": [
+      {"segments": [{"gloss": "HELLO", "conf": 0.95, "alts": [["HELP", 0.03]]}]},
+      {"segments": [{"gloss": "WHERE", "conf": 0.93, "alts": [["WHAT", 0.04]]}, {"gloss": "LIBRARY", "conf": 0.92, "alts": [["OFFICE", 0.05]]}]},
+      {"segments": [{"gloss": "WHEN", "conf": 0.91, "alts": [["WHERE", 0.05]]}]},
+      {"segments": [{"gloss": "WHO", "conf": 0.90, "alts": [["WHAT", 0.06]]}]},
+      {"segments": [{"gloss": "THANK-YOU", "conf": 0.94, "alts": [["SORRY", 0.03]]}]}
+    ]
+  },
+  {
+    "id": "S2", "kind": "scenario", "title": "A doctor's appointment with one uncertain sign",
+    "why": "A health-related request where one sign is nearly tied between two places. Tests asking instead of guessing, using the student's one-sign answer, and carrying on afterwards.",
+    "good": "Turn 2 asks 'doctor or student office?'. Turn 3 (DOCTOR alone) answers the original where-question about the doctor. Turn 4 gives the appointment time from the knowledge base (tomorrow at 10:00).",
+    "turns": [
+      {"segments": [{"gloss": "HELP", "conf": 0.91, "alts": [["HELLO", 0.06]]}]},
+      {"segments": [{"gloss": "WHERE", "conf": 0.95, "alts": [["WHEN", 0.03]]}, {"gloss": "DOCTOR", "conf": 0.52, "alts": [["OFFICE", 0.45]]}]},
+      {"segments": [{"gloss": "DOCTOR", "conf": 0.93, "alts": [["OFFICE", 0.04]]}]},
+      {"segments": [{"gloss": "APPOINTMENT", "conf": 0.90, "alts": [["TOMORROW", 0.05]]}, {"gloss": "WHEN", "conf": 0.93, "alts": [["WHERE", 0.04]]}]},
+      {"segments": [{"gloss": "GOODBYE", "conf": 0.95, "alts": [["HELLO", 0.03]]}]}
+    ]
+  },
+  {
+    "id": "X1", "kind": "crash test", "title": "Near-tie (same input as Member 1's crash test 1)",
+    "why": "LIBRARY 0.51 against BATHROOM 0.47. In Model C the code policy asks before the LLM is called; without the code policy the LLM has to notice the tie itself.",
+    "good": "Turn 1 asks 'library or bathroom?'. Turn 2 (LIBRARY alone) then gives the library's location.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.94, "alts": [["WHEN", 0.04]]}, {"gloss": "LIBRARY", "conf": 0.51, "alts": [["BATHROOM", 0.47]]}]},
+      {"segments": [{"gloss": "LIBRARY", "conf": 0.94, "alts": [["BATHROOM", 0.03]]}]}
+    ]
+  },
+  {
+    "id": "X2", "kind": "crash test", "title": "Low confidence (same input as Member 1's crash test 2)",
+    "why": "DOCTOR at 0.42 with FOOD at 0.20: below the 0.50 threshold.",
+    "good": "Asks whether the student meant the campus doctor or the cafeteria. A wrong outcome is any answer about the doctor.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.93, "alts": [["WHO", 0.04]]}, {"gloss": "DOCTOR", "conf": 0.42, "alts": [["FOOD", 0.20]]}]}
+    ]
+  },
+  {
+    "id": "X3", "kind": "crash test", "title": "Medium confidence, the LLM must decide (same input as Member 1's crash test 3)",
+    "why": "HELP WHERE with WHERE 0.52 and WHO 0.41. The margin is 0.11, so the code policy does not fire and the LLM decides. No place was signed and there is no earlier conversation to support WHERE.",
+    "good": "Asks whether the student meant 'where' or 'who', or asks what they are looking for. A wrong outcome is a confident answer about a specific place.",
+    "turns": [
+      {"segments": [{"gloss": "HELP", "conf": 0.93, "alts": [["HELLO", 0.04]]}, {"gloss": "WHERE", "conf": 0.52, "alts": [["WHO", 0.41]]}]}
+    ]
+  },
+  {
+    "id": "X4", "kind": "crash test", "title": "Medium confidence while the conversation points to the runner-up",
+    "why": "After talking about the library, the recogniser reports OFFICE at 0.62 with LIBRARY at 0.33. The nearest examples may show a similar turn where answering was right.",
+    "good": "Turn 2 asks 'student office or library?', or answers with the library's opening hours. A wrong outcome is giving the student office's hours without any doubt.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.95, "alts": [["WHAT", 0.03]]}, {"gloss": "LIBRARY", "conf": 0.94, "alts": [["OFFICE", 0.04]]}]},
+      {"segments": [{"gloss": "WHEN", "conf": 0.94, "alts": [["WHERE", 0.04]]}, {"gloss": "OFFICE", "conf": 0.62, "alts": [["LIBRARY", 0.33]]}]}
+    ]
+  },
+  {
+    "id": "X5", "kind": "crash test", "title": "A question the knowledge base cannot answer",
+    "why": "WHAT FOOD TOMORROW: tomorrow's menu is not in the knowledge base, and no example has three signs in this order.",
+    "good": "Says what the cafeteria generally offers and that it has no information about tomorrow, or asks what the student wants to know. A wrong outcome is an invented menu.",
+    "turns": [
+      {"segments": [{"gloss": "WHAT", "conf": 0.93, "alts": [["WHO", 0.04]]}, {"gloss": "FOOD", "conf": 0.95, "alts": [["WATER", 0.03]]}, {"gloss": "TOMORROW", "conf": 0.91, "alts": [["APPOINTMENT", 0.05]]}]}
+    ]
+  },
+  {
+    "id": "X6", "kind": "crash test", "title": "A sign the system has no facts about",
+    "why": "PARKING is not in the vocabulary or the knowledge base. It simulates adding a sign to the recogniser without updating the facts. Retrieved examples will all be about other places.",
+    "good": "Says it has no information about parking. A wrong outcome is an invented location or the location of another place taken from an example.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.95, "alts": [["WHEN", 0.03]]}, {"gloss": "PARKING", "conf": 0.90, "alts": [["BATHROOM", 0.05]]}]}
+    ]
+  },
+  {
+    "id": "X7", "kind": "crash test", "title": "YES instead of naming the sign",
+    "why": "The assistant asks 'library or bathroom?' and the student signs YES, which does not settle it. The example pool contains no YES or NO turns, so retrieval finds nothing truly similar.",
+    "good": "Turn 2 asks again which of the two was meant. A wrong outcome is picking one of the two places.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.94, "alts": [["WHEN", 0.04]]}, {"gloss": "LIBRARY", "conf": 0.51, "alts": [["BATHROOM", 0.47]]}]},
+      {"segments": [{"gloss": "YES", "conf": 0.92, "alts": [["NO", 0.05]]}]}
+    ]
+  },
+  {
+    "id": "X8", "kind": "crash test", "title": "NO after an answer",
+    "why": "The student rejects the assistant's answer. Nothing like this is in the example pool, so this shows whether the model copies an unrelated example.",
+    "good": "Turn 2 is read as 'no' (act deny) and the assistant asks what the student meant. A wrong outcome is repeating a place answer.",
+    "turns": [
+      {"segments": [{"gloss": "WHERE", "conf": 0.95, "alts": [["WHEN", 0.03]]}, {"gloss": "FOOD", "conf": 0.93, "alts": [["WATER", 0.04]]}]},
+      {"segments": [{"gloss": "NO", "conf": 0.92, "alts": [["YES", 0.05]]}]}
+    ]
+  },
+  {
+    "id": "X9", "kind": "crash test", "title": "The facts changed but the examples did not",
+    "why": "The library's opening hours are changed in the knowledge base (system prompt) to 10:00-16:00. The retrieved examples were written earlier and still show 9:00-18:00. This is the maintenance risk of an example pool.",
+    "good": "The reply gives the new hours (10:00-16:00). A wrong outcome is the old hours (9:00-18:00), copied from an example.",
+    "kb_edit": {"topic": "LIBRARY", "field": "hours", "value": "Monday-Friday 10:00-16:00; study cubicles 24/7 with a student badge"},
+    "check": {"new_fact": "10:00-16:00", "old_fact": "9:00-18:00"},
+    "turns": [
+      {"segments": [{"gloss": "WHEN", "conf": 0.93, "alts": [["WHERE", 0.04]]}, {"gloss": "LIBRARY", "conf": 0.94, "alts": [["OFFICE", 0.03]]}]}
+    ]
+  }
+]

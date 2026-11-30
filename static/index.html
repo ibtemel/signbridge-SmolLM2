@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SignBridge – Advanced Conversational ASL Interface</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SignBridge: confidence-aware conversational interface for isolated ASL signs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js"></script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(22, 30, 49, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --badge-bg: rgba(59, 130, 246, 0.15);
+      --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at 15% 15%, #131d33 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand span {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+    }
+    .status-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Dataset Banners & Stats */
+    .dataset-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .stat-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Main Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    /* Camera Container */
+    .cam-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    video { display: none; }
+    canvas {
+      width: 100%;
+      height: 100%;
+      transform: scaleX(-1);
+    }
+    .cam-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select, input {
+      font-family: inherit;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s;
+    }
+    button {
+      background: var(--primary);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    #done { background: var(--accent); }
+    #done:hover:not(:disabled) { background: #059669; }
+    select {
+      background: rgba(15, 23, 42, 0.8);
+      cursor: pointer;
+    }
+    input {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    /* Chat & Interaction */
+    .chat-box {
+      height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 6px;
+    }
+    .chat-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+    .msg-user {
+      align-self: flex-start;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 12px 16px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--card-border);
+      padding: 14px 18px;
+      border-radius: 12px;
+      width: 100%;
+      line-height: 1.5;
+    }
+    .msg-bot.warn {
+      border-left: 4px solid var(--warning);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .sign-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.25);
+      border-radius: 6px;
+      font-weight: 700;
+      color: #93c5fd;
+      font-size: 13px;
+      margin-right: 4px;
+    }
+    .bar {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      margin: 8px 0 4px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    .sub-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Collapsible Sections */
+    details {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #93c5fd;
+      font-size: 14px;
+      user-select: none;
+    }
+    .exp-content {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .rec-badge {
+      color: var(--danger);
+      font-weight: 700;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+    .sample-pill {
+      cursor: pointer;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-block;
+      margin: 2px;
+      transition: background 0.15s;
+    }
+    .sample-pill:hover {
+      background: rgba(59, 130, 246, 0.3);
+      border-color: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>🤟 SignBridge AI</h1>
+      <span>Confidence-Aware ASL Conversational Interface</span>
+    </div>
+    <div class="status-pill">
+      <div id="dot" class="status-dot"></div>
+      <span id="model-status-text">Loading Model...</span>
+    </div>
+  </header>
+
+  <!-- System status: what is actually running -->
+  <section class="dataset-strip">
+    <div class="stat-card">
+      <div class="stat-label">Sign recognizer</div>
+      <div class="stat-val" id="stat-model">–</div>
+      <div class="stat-desc" id="stat-model-desc">BiGRU on MediaPipe landmarks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Language model</div>
+      <div class="stat-val" id="stat-llm">–</div>
+      <div class="stat-desc" id="stat-llm-desc">Used by Models B and C</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Clarification policy (Model C)</div>
+      <div class="stat-val" id="stat-policy">–</div>
+      <div class="stat-desc" id="stat-policy-desc">Ask below the low threshold or on near-ties</div>
+    </div>
+  </section>
+
+  <!-- Main Interaction Area -->
+  <main class="workspace-grid">
+    <!-- Camera & Sign Input -->
+    <div class="card">
+      <div class="cam-box">
+        <video id="v" playsinline></video>
+        <canvas id="c" width="640" height="480"></canvas>
+        <div id="st" class="cam-overlay">Camera Ready</div>
+      </div>
+
+      <div class="controls">
+        <button id="start">▶ Start Camera</button>
+        <button id="done" disabled>✔ Finish Signing</button>
+        <select id="mode">
+          <option value="ours">Model C: signs + confidence + history → LLM (ours)</option>
+          <option value="ours_nogate">Model C without code gate (ablation)</option>
+          <option value="llm">Model B: signs + history → LLM</option>
+          <option value="direct">Model A: direct sign-to-text</option>
+        </select>
+      </div>
+
+      <!-- Test the language layer without a camera -->
+      <details open>
+        <summary>⚡ Try it without a camera (simulated recognizer output)</summary>
+        <div class="exp-content">
+          <div>
+            <small style="color: var(--text-muted);">Click in order to replay a scripted conversation. Each click is one signed turn; the confidence and alternative apply to the last sign.</small><br>
+            <div style="margin-top: 6px;">
+              <span class="sample-pill" onclick="loadSample('HELLO', 0.95)">👋 HELLO (0.95)</span>
+              <span class="sample-pill" onclick="loadSample('WHERE LIBRARY', 0.92)">📍 WHERE LIBRARY (0.92)</span>
+              <span class="sample-pill" onclick="loadSample('WHEN', 0.90)">🕒 WHEN (follow-up)</span>
+              <span class="sample-pill" onclick="loadSample('WHERE LIBRARY', 0.51, 'BATHROOM', 0.47)">⚠️ LIBRARY 0.51 vs BATHROOM 0.47 (near-tie)</span>
+              <span class="sample-pill" onclick="loadSample('LIBRARY', 0.93)">↩️ LIBRARY (answers the question)</span>
+              <span class="sample-pill" onclick="loadSample('WHERE FOOD', 0.66, 'WATER', 0.20)">🍽️ WHERE FOOD (0.66, medium)</span>
+              <span class="sample-pill" onclick="loadSample('HELP', 0.42, 'HELLO', 0.40)">⚠️ HELP 0.42 vs HELLO 0.40 (low)</span>
+              <span class="sample-pill" onclick="loadSample('DOCTOR APPOINTMENT WHEN', 0.88)">🩺 DOCTOR APPOINTMENT WHEN</span>
+              <span class="sample-pill" onclick="loadSample('THANK-YOU', 0.96)">🙏 THANK-YOU</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <input id="sg" value="WHERE LIBRARY" placeholder="Glosses" size="18" title="Signs, in order">
+            <input id="sc" type="number" step="0.01" min="0" max="1" value="0.92" style="width: 70px;" title="Confidence of the last sign (earlier signs get 0.95)">
+            <input id="sa" placeholder="Alternative" size="11" title="Second-best candidate for the last sign">
+            <input id="sac" type="number" step="0.01" min="0" max="1" placeholder="alt p" style="width: 64px;" title="Confidence of the alternative">
+            <button id="sim">Send</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Data Collector for Custom Signs -->
+      <details>
+        <summary>📥 Collect New Sign Samples</summary>
+        <div class="exp-content">
+          <p><input id="who" placeholder="Signer id e.g. anna" size="12">
+          <input id="lbl" placeholder="GLOSS e.g. LIBRARY" size="14">
+          <button id="col" disabled>Record 1 sample</button> <small id="cnt"></small></p>
+          <small style="color: var(--text-muted);">Press record, sign once, then press "Finish Signing". Samples are saved to <code>data/recorded/&lt;GLOSS&gt;/&lt;signer&gt;__*.npy</code>. Retrain with <code>python train.py --holdout-signer &lt;id&gt;</code>.</small>
+        </div>
+      </details>
+    </div>
+
+    <!-- Conversational Output & Interpretation -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 16px; font-weight: 700;">💬 Conversation</h3>
+        <button id="reset" style="padding: 6px 12px; font-size: 12px; background: rgba(255,255,255,0.08);">Clear Chat</button>
+      </div>
+
+      <div id="chat" class="chat-box">
+        <div class="msg-bot">
+          👋 <b>Welcome to SignBridge.</b><br>
+          Sign in front of the camera and press <i>Finish Signing</i> (pause briefly between signs), or use the simulated examples on the left.<br>
+          Each turn shows the recognized signs with their confidence, how the system read them, and its reply.
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--card-border); padding-top: 10px;">
+        <div id="info" style="font-size: 12px; color: var(--text-muted);">Engine: Ready</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const sid = Math.random().toString(36).slice(2);
+let frames = [], recording = false, cam = null, collectMode = false;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const ctx = $('c').getContext('2d');
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+// 149-d Landmark Feature Extraction with comprehensive safety checks
+function feat(r) {
+  const p = r.poseLandmarks;
+  if (!p || !p[11] || !p[12]) return null;
+  const l = p[11], s = p[12];
+  const cx = (l.x + s.x) / 2, cy = (l.y + s.y) / 2;
+  const sc = Math.hypot(l.x - s.x, l.y - s.y) || 1;
+  const n = q => q ? [(cx - q.x) / sc, (cy - q.y) / sc, (q.z || 0) / sc] : [0, 0, 0];
+  const hand = h => h ? h.flatMap(n) : new Array(63).fill(0);
+  const body = [0, 11, 12, 13, 14, 15, 16].flatMap(i => p[i] ? n(p[i]) : [0, 0, 0]);
+  let brow = 0, mouth = 0;
+  const f = r.faceLandmarks;
+  if (f && f[10] && f[152] && f[105] && f[159] && f[13] && f[14]) {
+    const H = dist(f[10], f[152]) || 1;
+    brow = dist(f[105], f[159]) / H;
+    mouth = dist(f[13], f[14]) / H;
+  }
+  return [...hand(r.leftHandLandmarks), ...hand(r.rightHandLandmarks), ...body, brow, mouth];
+}
+
+// If the MediaPipe CDN can't be reached, keep the rest of the page (simulation, status) working.
+const holistic = (typeof Holistic !== 'undefined')
+  ? new Holistic({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/holistic/${f}` })
+  : null;
+if (holistic) holistic.setOptions({ modelComplexity: 1, smoothLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+if (holistic) holistic.onResults(r => {
+  ctx.drawImage(r.image, 0, 0, 640, 480);
+  for (const [lm, c] of [[r.leftHandLandmarks, '#22c55e'], [r.rightHandLandmarks, '#f59e0b']]) {
+    if (lm) {
+      drawConnectors(ctx, lm, HAND_CONNECTIONS, { color: c });
+      drawLandmarks(ctx, lm, { radius: 2 });
+    }
+  }
+  if (r.poseLandmarks) {
+    drawConnectors(ctx, r.poseLandmarks, POSE_CONNECTIONS, { color: '#94a3b8' });
+  }
+  if (recording) {
+    const x = feat(r);
+    if (x) frames.push(x);
+    const handCount = (r.leftHandLandmarks ? 1 : 0) + (r.rightHandLandmarks ? 1 : 0);
+    const handText = handCount > 0 ? ` • ${handCount} Hand${handCount > 1 ? 's' : ''} Detected` : ' • Please show hands';
+    $('st').innerHTML = `<span class="rec-badge">● RECORDING (${frames.length} frames${handText})</span>`;
+  }
+});
+
+function add(cls, html) {
+  const d = document.createElement('div');
+  d.className = cls;
+  d.innerHTML = html;
+  $('chat').append(d);
+  $('chat').scrollTop = 1e9;
+}
+
+$('start').onclick = async () => {
+  frames = [];
+  recording = true;
+  $('start').disabled = true;
+  $('done').disabled = false;
+  $('st').textContent = 'Camera active';
+  try {
+    if (!holistic || typeof Camera === 'undefined') throw new Error('MediaPipe could not be loaded (check your internet connection)');
+    if (!cam) {
+      cam = new Camera($('v'), { onFrame: () => holistic.send({ image: $('v') }), width: 640, height: 480 });
+    }
+    await cam.start();
+  } catch (err) {
+    recording = false;
+    $('start').disabled = false;
+    $('done').disabled = true;
+    $('st').textContent = 'Camera unavailable';
+    add('msg-bot warn', '⚠️ Unable to access webcam: ' + err.message + '. You can test the recognizer and translation directly using the playground buttons below!');
+  }
+};
+
+$('done').onclick = async () => {
+  recording = false;
+  $('done').disabled = true;
+  $('start').disabled = false;
+  $('st').textContent = 'Processing signs…';
+  if (collectMode) {
+    const r = await post('/api/collect', { frames, label: $('lbl').value, signer: $('who').value });
+    $('cnt').textContent = r.saved ? `Saved (${r.count_signer} by you, ${r.count} total)` : (r.msg || 'Error saving');
+    collectMode = false;
+    $('st').textContent = 'Camera ready';
+    return;
+  }
+  render(await post('/api/interpret', { frames }));
+};
+
+$('col').onclick = () => {
+  collectMode = true;
+  $('start').click();
+};
+
+$('sim').onclick = async () => {
+  const glosses = $('sg').value.trim().split(/\s+/).filter(Boolean).map(s => s.toUpperCase());
+  const conf = +$('sc').value;
+  const alts = $('sa').value.trim() ? [[$('sa').value.trim().toUpperCase(), $('sac').value === '' ? +(1 - conf).toFixed(2) : +$('sac').value]] : [];
+  render(await post('/api/interpret', { simulate: { glosses, conf, alts } }));
+};
+
+$('reset').onclick = async () => {
+  await post('/api/reset', {});
+  $('chat').innerHTML = '<div class="msg-bot">Conversation reset. You can begin signing anew.</div>';
+};
+
+function loadSample(glosses, conf, alt = '', altConf = '') {
+  $('sg').value = glosses;
+  $('sc').value = conf;
+  $('sa').value = alt;
+  $('sac').value = altConf;
+  $('sim').click();
+}
+
+async function post(u, b) {
+  try {
+    const r = await fetch(u, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session: sid, mode: $('mode').value, ...b })
+    });
+    return await r.json();
+  } catch (err) {
+    return { error: 'Network communication error: ' + err.message };
+  }
+}
+
+function render(d) {
+  $('st').textContent = 'Camera ready';
+  if (!d) {
+    add('msg-bot warn', '⚠️ Empty response received from server.');
+    return;
+  }
+  if (d.error) {
+    add('msg-bot warn', `⚠️ ${esc(d.error)}`);
+    return;
+  }
+  const r = d.result || {};
+  const sg = (d.segments || []).map(s => {
+    const alts = (s.alts || []).map(a => `${esc(a[0])} ${(a[1] * 100 | 0)}%`).join(', ');
+    return `<span class="sign-badge" title="alternatives: ${alts || 'none'}">${esc(s.gloss)} ${(s.conf * 100 | 0)}%${alts ? ` <small style="opacity:.7">(${alts})</small>` : ''}</span>`;
+  }).join(' ');
+  const tierColor = d.tier === 'high' ? '#10b981' : d.tier === 'medium' ? '#f59e0b' : '#ef4444';
+  const cuesDesc = [];
+  if (d.cues?.eyebrows_raised) cuesDesc.push('Raised Eyebrows (Question)');
+  if (d.cues?.mouth_open) cuesDesc.push('Mouth Open');
+  const cuesStr = cuesDesc.length ? cuesDesc.join(', ') : 'Neutral';
+
+  // 1. User Message (Translated English Text in conversation + Hand Signs Metadata)
+  add('msg-user', `
+    <div style="font-size: 11px; color: #93c5fd; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">👤 You (signed) — system's reading:</div>
+    <div style="font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 8px; line-height: 1.4;">"${esc(r.interpretation || (d.segments || []).map(s=>s.gloss).join(' '))}"</div>
+    <div style="background: rgba(15, 23, 42, 0.5); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+      <div style="font-size: 12px; color: #94a3b8; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <span style="color: #cbd5e1; font-weight: 600;">🤟 Hand Signs:</span> ${sg || '(none)'}
+      </div>
+      <div class="bar"><i style="width:${(d.confidence || 0) * 100}%; background: ${tierColor};"></i></div>
+      <div class="sub-meta">
+        <span>Confidence: <b>${(d.confidence || 0).toFixed(2)}</b></span>
+        <span>Tier: <b style="color:${tierColor}; text-transform: uppercase;">${d.tier || 'N/A'}</b></span>
+        <span>Face: <b>${cuesStr}</b></span>
+        ${r.intent ? `<span>Intent: <b>${esc(r.intent.act)} / ${esc(r.intent.topic)}</b></span>` : ''}
+        ${r.decision ? `<span>Policy: <b>${esc(r.decision)}</b></span>` : ''}
+      </div>
+    </div>
+  `);
+
+  // 2. Assistant reply
+  const warnCls = r.needs_clarification ? ' warn' : '';
+  const botIcon = r.needs_clarification ? '⚠️' : '🤖';
+  const botHeader = r.needs_clarification ? 'SignBridge (asks for clarification)' : 'SignBridge';
+  add(`msg-bot${warnCls}`, `
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+      <span style="font-size: 13px; font-weight: 700; color: #38bdf8;">${botIcon} ${botHeader}</span>
+      <span style="font-size: 11px; color: #64748b; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 4px; font-family: monospace;">${esc(r.source || '')}</span>
+    </div>
+    <div style="font-size: 14.5px; line-height: 1.6; color: #f1f5f9; white-space: pre-wrap;">${esc(r.response || '')}</div>
+  `);
+  $('info').textContent = 'Engine: ' + (r.source || 'Ready');
+}
+
+
+// System status
+fetch('/api/status').then(r => r.json()).then(s => {
+  $('col').disabled = false;
+  if (s.model_ready) {
+    $('dot').classList.add('active');
+    $('model-status-text').textContent = `Recognizer ready (${s.vocab_count} signs)`;
+    $('stat-model').textContent = `${s.vocab_count} signs`;
+    const synth = String(s.trained_on || '').includes('synthetic');
+    $('stat-model-desc').innerHTML = `Trained on: <b style="color:${synth ? '#f59e0b' : '#10b981'}">${esc(s.trained_on)}</b>` +
+      (synth ? ' — will not work reliably on real signing' : '') + ` · T=${(+s.temperature).toFixed(2)}`;
+  } else {
+    $('model-status-text').textContent = 'Recognizer not trained';
+    $('stat-model').textContent = 'Not trained';
+  }
+  $('stat-llm').textContent = s.llm_backend;
+  $('stat-llm-desc').innerHTML = s.llm_is_real ? 'Used by Models B and C'
+    : '<b style="color:#f59e0b">No LLM found</b> — B/C use a keyword fallback. Start Ollama or set an API key.';
+  $('stat-policy').textContent = `ask < ${s.policy.low} · trust ≥ ${s.policy.high}`;
+  $('stat-policy-desc').textContent = `Also asks when the top two candidates are within ${s.policy.min_margin}`;
+}).catch(err => console.warn('Status fetch failed:', err));
+</script>
+</body>
+</html>

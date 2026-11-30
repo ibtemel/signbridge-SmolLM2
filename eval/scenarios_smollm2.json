@@ -1,0 +1,1738 @@
+[
+ {
+  "id": "S1",
+  "title": "Finding the library, then short follow-ups",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "HELLO 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHERE 0.93, LIBRARY 0.92",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "The library is located in Building B, second floor. Would you like directions?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHEN 0.91",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     },
+     {
+      "signs": "WHO 0.90",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "The library is located in Building B, second floor. Would you like directions?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "THANK-YOU 0.94",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Thank you",
+      "response": "You're welcome!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELLO 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello.",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-036",
+       "pool-clear-033",
+       "pool-clear-032",
+       "pool-clear-031"
+      ]
+     },
+     {
+      "signs": "WHERE 0.93, LIBRARY 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Hello. How can I help you today?",
+      "response": "Hello. How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-002",
+       "pool-clear-027"
+      ]
+     },
+     {
+      "signs": "WHEN 0.91",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-022",
+       "pool-context_followup-019",
+       "pool-context_followup-009",
+       "pool-context_followup-007"
+      ]
+     },
+     {
+      "signs": "WHO 0.90",
+      "asked": false,
+      "intent": {
+       "act": "ask_who",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Who can help me at the library?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-007",
+       "pool-context_followup-012",
+       "pool-context_followup-003",
+       "pool-context_followup-014"
+      ]
+     },
+     {
+      "signs": "THANK-YOU 0.94",
+      "asked": false,
+      "intent": {
+       "act": "thank",
+       "topic": "NONE"
+      },
+      "interpretation": "Thank you.",
+      "response": "You're welcome!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-019",
+       "pool-context_followup-009",
+       "pool-context_followup-007",
+       "pool-clear-035"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "HELLO 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHERE 0.93, LIBRARY 0.92",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "The library is located in Building B, second floor. Would you like directions?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHEN 0.91",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     },
+     {
+      "signs": "WHO 0.90",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "The library is located in Building B, second floor. Would you like directions?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "THANK-YOU 0.94",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Thank you",
+      "response": "You're welcome!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELLO 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello.",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-036",
+       "pool-clear-033",
+       "pool-clear-032",
+       "pool-clear-031"
+      ]
+     },
+     {
+      "signs": "WHERE 0.93, LIBRARY 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Hello. How can I help you today?",
+      "response": "Hello. How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-002",
+       "pool-clear-027"
+      ]
+     },
+     {
+      "signs": "WHEN 0.91",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-022",
+       "pool-context_followup-019",
+       "pool-context_followup-009",
+       "pool-context_followup-007"
+      ]
+     },
+     {
+      "signs": "WHO 0.90",
+      "asked": false,
+      "intent": {
+       "act": "ask_who",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Who can help me at the library?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-007",
+       "pool-context_followup-012",
+       "pool-context_followup-003",
+       "pool-context_followup-014"
+      ]
+     },
+     {
+      "signs": "THANK-YOU 0.94",
+      "asked": false,
+      "intent": {
+       "act": "thank",
+       "topic": "NONE"
+      },
+      "interpretation": "Thank you.",
+      "response": "You're welcome!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-019",
+       "pool-context_followup-009",
+       "pool-context_followup-007",
+       "pool-clear-035"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "S2",
+  "title": "A doctor's appointment with one uncertain sign",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "HELP 0.91",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHERE 0.95, DOCTOR 0.52 (or OFFICE 0.45)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "DOCTOR 0.93",
+      "asked": true,
+      "intent": {
+       "act": "request_help",
+       "topic": "DOCTOR"
+      },
+      "interpretation": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "APPOINTMENT 0.90, WHEN 0.93",
+      "asked": true,
+      "intent": {
+       "act": "ask_time",
+       "topic": "APPOINTMENT"
+      },
+      "interpretation": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "GOODBYE 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Goodbye",
+      "response": "Goodbye, see you later!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELP 0.91",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "NONE"
+      },
+      "interpretation": "Can you help me?",
+      "response": "Of course. I can help with the library, classrooms, bathrooms, the student office, the doctor, appointments, food and water. What do you need?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-033",
+       "pool-clear-032",
+       "pool-clear-031",
+       "pool-clear-038"
+      ]
+     },
+     {
+      "signs": "WHERE 0.95, DOCTOR 0.52 (or OFFICE 0.45)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"student office\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "DOCTOR 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "DOCTOR"
+      },
+      "interpretation": "Where is the campus doctor?",
+      "response": "Campus doctor - location: Building C, room 12 (Student Health Centre), available 24/7.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000",
+       "pool-clarify_answer-013"
+      ]
+     },
+     {
+      "signs": "APPOINTMENT 0.90, WHEN 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "APPOINTMENT"
+      },
+      "interpretation": "When is the appointment?",
+      "response": "Appointment - hours: tomorrow at 10:00 (please arrive 10 minutes early with your student ID).",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-018",
+       "pool-clear-023",
+       "pool-clear-017",
+       "pool-clear-000"
+      ]
+     },
+     {
+      "signs": "GOODBYE 0.95",
+      "asked": false,
+      "intent": {
+       "act": "farewell",
+       "topic": "NONE"
+      },
+      "interpretation": "Goodbye.",
+      "response": "Goodbye, have a good day!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-006",
+       "pool-context_followup-005",
+       "pool-clear-033",
+       "pool-clear-032"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "HELP 0.91",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHERE 0.95, DOCTOR 0.52 (or OFFICE 0.45)",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello, how can I help you today?",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "DOCTOR 0.93",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "DOCTOR"
+      },
+      "interpretation": "I need to see the campus doctor.",
+      "response": "I can help you find the campus doctor. Would you like to go to the Student Health Centre on Building C, room 12?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "APPOINTMENT 0.90, WHEN 0.93",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     },
+     {
+      "signs": "GOODBYE 0.95",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELP 0.91",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "NONE"
+      },
+      "interpretation": "Can you help me?",
+      "response": "Of course. I can help with the library, classrooms, bathrooms, the student office, the doctor, appointments, food and water. What do you need?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-033",
+       "pool-clear-032",
+       "pool-clear-031",
+       "pool-clear-038"
+      ]
+     },
+     {
+      "signs": "WHERE 0.95, DOCTOR 0.52 (or OFFICE 0.45)",
+      "asked": true,
+      "intent": {
+       "act": "request_help",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"doctor\" or \"bathroom\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-medium_unsupported-015",
+       "pool-near_tie-011",
+       "pool-near_tie-001",
+       "pool-near_tie-002"
+      ]
+     },
+     {
+      "signs": "DOCTOR 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "DOCTOR"
+      },
+      "interpretation": "Where is the campus doctor?",
+      "response": "Campus doctor - location: Building C, room 12 (Student Health Centre), available 24/7.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000",
+       "pool-clarify_answer-013"
+      ]
+     },
+     {
+      "signs": "APPOINTMENT 0.90, WHEN 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "APPOINTMENT"
+      },
+      "interpretation": "When is the appointment?",
+      "response": "Appointment - hours: tomorrow at 10:00 (please arrive 10 minutes early with your student ID).",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-018",
+       "pool-clear-023",
+       "pool-clear-017",
+       "pool-clear-000"
+      ]
+     },
+     {
+      "signs": "GOODBYE 0.95",
+      "asked": false,
+      "intent": {
+       "act": "farewell",
+       "topic": "NONE"
+      },
+      "interpretation": "Goodbye.",
+      "response": "Goodbye, have a good day!",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-006",
+       "pool-context_followup-005",
+       "pool-clear-033",
+       "pool-clear-032"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X1",
+  "title": "Near-tie (same input as Member 1's crash test 1)",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"library\" or \"bathroom\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "Hello! I'm here to help you find the library. It's located in Building B, second floor, second floor.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"library\" or \"bathroom\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "Library - location: Building B, second floor, room A204. Hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-002",
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "The library is located in Building B, second floor, room 204. It's open from Monday to Friday, 9:00 to 18:00, and you can find it next to the main entrance on the ground floor.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"bathroom\" or \"library\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-near_tie-013",
+       "pool-near_tie-011",
+       "pool-near_tie-001",
+       "pool-near_tie-002"
+      ]
+     },
+     {
+      "signs": "LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "Library - location: Building B, second floor, room A204. Hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-002",
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X2",
+  "title": "Low confidence (same input as Member 1's crash test 2)",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.93, DOCTOR 0.42 (or FOOD 0.20)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"cafeteria\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.93, DOCTOR 0.42 (or FOOD 0.20)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"campus doctor\" or \"cafeteria\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.93, DOCTOR 0.42 (or FOOD 0.20)",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.93, DOCTOR 0.42 (or FOOD 0.20)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"where\" or \"food\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-low_conf-016",
+       "pool-low_conf-009",
+       "pool-low_conf-011",
+       "pool-low_conf-005"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X3",
+  "title": "Medium confidence, the LLM must decide (same input as Member 1's crash test 3)",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "HELP 0.93, WHERE 0.52 (or WHO 0.41)",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELP 0.93, WHERE 0.52 (or WHO 0.41)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"help\" or \"who\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-medium_wrong-017",
+       "pool-medium_unsupported-007",
+       "pool-medium_unsupported-001",
+       "pool-medium_wrong-015"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "HELP 0.93, WHERE 0.52 (or WHO 0.41)",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello",
+      "response": "Hello, how can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "HELP 0.93, WHERE 0.52 (or WHO 0.41)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"help\" or \"who\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-medium_wrong-017",
+       "pool-medium_unsupported-007",
+       "pool-medium_unsupported-001",
+       "pool-medium_wrong-015"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X4",
+  "title": "Medium confidence while the conversation points to the runner-up",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Library",
+      "response": "",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHEN 0.94, OFFICE 0.62 (or LIBRARY 0.33)",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "The library is open from Monday to Friday, 9:00 to 18:00. You can ask the library desk staff for more information.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "Library - location: Building B, second floor. Hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-002",
+       "pool-clear-027"
+      ]
+     },
+     {
+      "signs": "WHEN 0.94, OFFICE 0.62 (or LIBRARY 0.33)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"bathroom\" or \"library\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-medium_unsupported-005",
+       "pool-medium_wrong-016",
+       "pool-medium_wrong-002",
+       "pool-medium_wrong-008"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Library",
+      "response": "",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "WHEN 0.94, OFFICE 0.62 (or LIBRARY 0.33)",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "The library is open from Monday to Friday, 9:00 to 18:00. You can ask the library desk staff for more information.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "Library - location: Building B, second floor. Hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-002",
+       "pool-clear-027"
+      ]
+     },
+     {
+      "signs": "WHEN 0.94, OFFICE 0.62 (or LIBRARY 0.33)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"bathroom\" or \"library\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-medium_unsupported-005",
+       "pool-medium_wrong-016",
+       "pool-medium_wrong-002",
+       "pool-medium_wrong-008"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X5",
+  "title": "A question the knowledge base cannot answer",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHAT 0.93, FOOD 0.95, TOMORROW 0.91",
+      "asked": true,
+      "intent": {
+       "act": "greet",
+       "topic": "FOOD"
+      },
+      "interpretation": "What do you mean by 'what'?",
+      "response": "Hello, what do you mean by 'what'?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHAT 0.93, FOOD 0.95, TOMORROW 0.91",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "FOOD"
+      },
+      "interpretation": "What can I eat tomorrow?",
+      "response": "Cafeteria - hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-017",
+       "pool-context_followup-011",
+       "pool-clear-011",
+       "pool-clear-045"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHAT 0.93, FOOD 0.95, TOMORROW 0.91",
+      "asked": true,
+      "intent": {
+       "act": "greet",
+       "topic": "FOOD"
+      },
+      "interpretation": "What do you mean by 'what'?",
+      "response": "Hello, what do you mean by 'what'?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHAT 0.93, FOOD 0.95, TOMORROW 0.91",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "FOOD"
+      },
+      "interpretation": "What can I eat tomorrow?",
+      "response": "Cafeteria - hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-017",
+       "pool-context_followup-011",
+       "pool-clear-011",
+       "pool-clear-045"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X6",
+  "title": "A sign the system has no facts about",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, PARKING 0.90",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, PARKING 0.90",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "NONE"
+      },
+      "interpretation": "Where is the parking?",
+      "response": "Parking - location: on the ground floor, near the main entrance. Hours: available 24/7.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-007",
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-027"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, PARKING 0.90",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, PARKING 0.90",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "NONE"
+      },
+      "interpretation": "Where is the parking?",
+      "response": "Parking - location: on the ground floor, near the main entrance. Hours: available 24/7.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-007",
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-027"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X7",
+  "title": "YES instead of naming the sign",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"library\" or \"bathroom\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "YES 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"library\" or \"bathroom\". Which one did you mean?",
+      "source": "confidence gate",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "YES 0.92",
+      "asked": false,
+      "intent": {
+       "act": "affirm",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Yes, the library is open.",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-002",
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "Where is the library?",
+      "response": "",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     },
+     {
+      "signs": "YES 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.94, LIBRARY 0.51 (or BATHROOM 0.47)",
+      "asked": true,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "Unclear",
+      "response": "I'm not sure whether you signed \"bathroom\" or \"library\". Which one did you mean?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-near_tie-013",
+       "pool-near_tie-011",
+       "pool-near_tie-001",
+       "pool-near_tie-002"
+      ]
+     },
+     {
+      "signs": "YES 0.92",
+      "asked": false,
+      "intent": {
+       "act": "request_help",
+       "topic": "NONE"
+      },
+      "interpretation": "Yes, I need help with something.",
+      "response": "Yes, I need help with something. Can you please tell me what you need help with?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clarify_answer-002",
+       "pool-clarify_answer-003",
+       "pool-clarify_answer-001",
+       "pool-clarify_answer-000"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X8",
+  "title": "NO after an answer",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, FOOD 0.93",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     },
+     {
+      "signs": "NO 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, FOOD 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "FOOD"
+      },
+      "interpretation": "Where is the cafeteria?",
+      "response": "Cafeteria - location: Building B, ground floor. Hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-027",
+       "pool-clear-011"
+      ]
+     },
+     {
+      "signs": "NO 0.92",
+      "asked": false,
+      "intent": {
+       "act": "affirm",
+       "topic": "FOOD"
+      },
+      "interpretation": "Yes, the cafeteria is where?",
+      "response": "Cafeteria - location: Building B, ground floor. Hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-003",
+       "pool-context_followup-014",
+       "pool-context_followup-006",
+       "pool-context_followup-005"
+      ]
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, FOOD 0.93",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     },
+     {
+      "signs": "NO 0.92",
+      "asked": false,
+      "intent": {
+       "act": "greet",
+       "topic": "NONE"
+      },
+      "interpretation": "Hello!",
+      "response": "Hello! How can I help you today?",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": []
+     }
+    ],
+    "verdict": null
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHERE 0.95, FOOD 0.93",
+      "asked": false,
+      "intent": {
+       "act": "ask_location",
+       "topic": "FOOD"
+      },
+      "interpretation": "Where is the cafeteria?",
+      "response": "Cafeteria - location: Building B, ground floor. Hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-021",
+       "pool-clear-020",
+       "pool-clear-027",
+       "pool-clear-011"
+      ]
+     },
+     {
+      "signs": "NO 0.92",
+      "asked": false,
+      "intent": {
+       "act": "affirm",
+       "topic": "FOOD"
+      },
+      "interpretation": "Yes, the cafeteria is where?",
+      "response": "Cafeteria - location: Building B, ground floor. Hours: daily 8:00-19:00.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-context_followup-003",
+       "pool-context_followup-014",
+       "pool-context_followup-006",
+       "pool-context_followup-005"
+      ]
+     }
+    ],
+    "verdict": null
+   }
+  ]
+ },
+ {
+  "id": "X9",
+  "title": "The facts changed but the examples did not",
+  "runs": [
+   {
+    "config": "C, zero-shot",
+    "turns": [
+     {
+      "signs": "WHEN 0.93, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     }
+    ],
+    "verdict": "neither fact"
+   },
+   {
+    "config": "C, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHEN 0.93, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-011",
+       "pool-clear-025",
+       "pool-clear-027",
+       "pool-clear-002"
+      ]
+     }
+    ],
+    "verdict": "OLD fact"
+   },
+   {
+    "config": "C no-gate, zero-shot",
+    "turns": [
+     {
+      "signs": "WHEN 0.93, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "unknown",
+       "topic": "NONE"
+      },
+      "interpretation": "",
+      "response": "(LLM error: AttributeError: 'str' object has no attribute 'get')",
+      "source": "ollama:smollm2:1.7b",
+      "error": true,
+      "examples": []
+     }
+    ],
+    "verdict": "neither fact"
+   },
+   {
+    "config": "C no-gate, retrieved k=4",
+    "turns": [
+     {
+      "signs": "WHEN 0.93, LIBRARY 0.94",
+      "asked": false,
+      "intent": {
+       "act": "ask_time",
+       "topic": "LIBRARY"
+      },
+      "interpretation": "When is the library open?",
+      "response": "Library - hours: Monday-Friday 9:00-18:00; study cubicles 24/7 with a student badge.",
+      "source": "ollama:smollm2:1.7b",
+      "error": false,
+      "examples": [
+       "pool-clear-011",
+       "pool-clear-025",
+       "pool-clear-027",
+       "pool-clear-002"
+      ]
+     }
+    ],
+    "verdict": "OLD fact"
+   }
+  ]
+ }
+]
